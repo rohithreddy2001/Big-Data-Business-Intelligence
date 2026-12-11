@@ -108,3 +108,33 @@ UNION ALL SELECT 'bronze_orders', COUNT(*) FROM bronze_raw.bronze_orders
 UNION ALL SELECT 'bronze_order_products', COUNT(*) FROM bronze_raw.bronze_order_products
 UNION ALL SELECT 'bronze_eurostat_food_waste', COUNT(*) FROM bronze_raw.bronze_eurostat_food_waste
 UNION ALL SELECT 'bronze_german_holidays', COUNT(*) FROM bronze_raw.bronze_german_holidays;
+
+
+
+USE gold_bi;
+
+-- Temporarily disable safe update mode for this session
+SET SQL_SAFE_UPDATES = 0;
+
+-- 1. Update sector_name mapping in fact_eu_waste_benchmark to match exact Eurostat codes
+UPDATE fact_eu_waste_benchmark
+SET sector_name = CASE sector_code
+    WHEN 'G46_G47_FOOD' THEN 'Wholesale & Retail Food Distribution'
+    WHEN 'I55_I56_N-S_FOOD' THEN 'Restaurants & Food Services'
+    WHEN 'C10_C11' THEN 'Food & Beverage Manufacturing'
+    WHEN 'HH' THEN 'Households'
+    WHEN 'A01_A03_FOOD' THEN 'Primary Production (Agriculture/Fishing)'
+    WHEN 'TOT' THEN 'All Sectors Total'
+    ELSE sector_code
+END;
+
+-- Re-enable safe update mode
+SET SQL_SAFE_UPDATES = 1;
+
+-- 2. Create dim_department for clean 1:* Star Schema relationship in Power BI
+DROP TABLE IF EXISTS dim_department;
+CREATE TABLE dim_department AS
+SELECT DISTINCT department_id, department, perishability_tier, avg_shelf_life_days
+FROM dim_product;
+
+ALTER TABLE dim_department ADD PRIMARY KEY (department_id);
