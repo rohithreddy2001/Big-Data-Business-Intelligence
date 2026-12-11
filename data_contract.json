@@ -1,0 +1,10 @@
+{
+  "governance_framework": "EU GDPR (Art. 5 & Art. 25) & EU Data Governance Act",
+  "data_localization": "EU-Central (Frankfurt / Europe/Berlin)",
+  "pii_minimization": "Raw customer user_id hashed via salted SHA-256 prior to Bronze ingestion; zero raw PII stored.",
+  "data_owners": {
+    "instacart_grocery_datasets": "Retail Merchandising & Store Operations",
+    "eurostat_env_wasfw": "European Commission / Eurostat Environmental Statistics",
+    "german_public_holidays": "Federal Statutory Calendar Reference"
+  }
+}
