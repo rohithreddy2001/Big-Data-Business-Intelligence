@@ -98,3 +98,13 @@ CREATE TABLE quarantine_order_products (
     failed_rule VARCHAR(100),
     quarantined_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+
+
+SELECT 'bronze_departments' AS table_name, COUNT(*) AS row_count FROM bronze_raw.bronze_departments
+UNION ALL SELECT 'bronze_aisles', COUNT(*) FROM bronze_raw.bronze_aisles
+UNION ALL SELECT 'bronze_products', COUNT(*) FROM bronze_raw.bronze_products
+UNION ALL SELECT 'bronze_orders', COUNT(*) FROM bronze_raw.bronze_orders
+UNION ALL SELECT 'bronze_order_products', COUNT(*) FROM bronze_raw.bronze_order_products
+UNION ALL SELECT 'bronze_eurostat_food_waste', COUNT(*) FROM bronze_raw.bronze_eurostat_food_waste
+UNION ALL SELECT 'bronze_german_holidays', COUNT(*) FROM bronze_raw.bronze_german_holidays;

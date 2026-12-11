@@ -1,0 +1,5 @@
+Dataset,Quality_Dimension,Rows_In,Silver_Passed,Quarantined,Pass_Rate_Pct
+Orders (Instacart),"Completeness, Validity, Uniqueness",3421083,3421083,0,100.0
+Order Line Items (Instacart),"Validity, Consistency (FK), Uniqueness",1384617,1384617,0,100.0
+EU Food Waste Stats (Eurostat),"Completeness, Accuracy",1740,1740,0,100.0
+German Holidays (Nager.Date),"Timeliness, Uniqueness",20,20,0,100.0
