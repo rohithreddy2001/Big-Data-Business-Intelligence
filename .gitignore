@@ -1,2 +1,25 @@
+# Credentials & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
 
+# Raw Data & Large Local Downloads (Already stored in AWS S3 / Kaggle)
 raw_sources/
+*.csv
+!data_quality_scorecard.csv
+*.json
+!data_contract.json
+
+# Jupyter & Python Cache
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
