@@ -38,6 +38,8 @@ Raw extracts are staged in **AWS S3** before undergoing privacy enforcement, qua
                       [4. MySQL: gold_bi (Star Schema)] ──► [Power BI Interactive Dashboard]
 ```
 
+Medallion Architecture: https://miro.com/app/board/uXjVEDXTOko=/?share_link_id=474891893548
+
 ### Stage & Layer Breakdown
 
 1. **Cloud Data Lake (`AWS S3` — Immutable Raw Landing Zone):**
@@ -80,6 +82,8 @@ Designed as a **single-page bookmarked application** (`#45548A` theme palette) f
    * Standardized Eurostat national and sector waste benchmarks (`43.51M` Tonnes EU retail benchmark, clearly labeled as national macro context) paired with store-level `Volatile First-Time Units` (`506.16K`) and an expandable **Department** $\rightarrow$ **Aisle** matrix pinpointing high-risk perishable sub-categories.
 3. **Tab 3 — `Markdown Simulator`:**
    * Interactive **Discount Recovery Rate %** What-If slider dynamically updating **Estimated Units Saved** and **Remaining Unrecovered Units** across the 7 perishable departments (`Produce`, `Dairy Eggs`, `Bakery`, `Deli`, `Frozen`, `Meat Seafood`, `Bulk`), paired with a Target Perishable Recovery Gauge and the **Data Quality & EU GDPR Governance Audit Table**.
+
+Power Bi Live Dashboard: https://app.powerbi.com/view?r=eyJrIjoiOTdlMmM5YTYtZDFjOC00ZTY3LWFiMDktMjE2YmQyYzk3ZjA0IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9
 
 ## 6. Repository Structure
 
